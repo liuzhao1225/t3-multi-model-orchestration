@@ -1,23 +1,23 @@
 # Multi-Model Role Brief Templates
 
-Use these templates when delegating via `delegate_task`. Pass a clear `title` reflecting the slice and lens (for example `Backend [GPT]: Session Store`, `UI [Claude]: Analytics View`, `Review [Neon]: Holistic & Simplicity`, or `Review [GPT]: Concurrency & Protocol`).
+Use these templates when delegating via `delegate_task`. Pass a clear `title` reflecting the slice and lens (for example `Backend [GPT]: Session Store`, `UI [Claude]: Analytics View`, `Review [Neon]: Holistic & Simplicity`, or `Review [GPT]: Concurrency & Protocol`). Resolve `providerInstanceId`, live model IDs, and options from `orchestrator_capabilities` (reusing `inheritedProviderInstanceId` when targeting the main thread's `driverKind`).
 
 ## Common Scope Header (Write & Shard Tasks)
 
 ```text
 Scope and working principles:
 - Owned paths (modify only these): <exact paths>
-- Keep surrounding files, docs, git commits, and existing tests outside your owned paths untouched (note any outdated legacy test expectations with `file:line`).
-- Keep `.env*`, credentials, and secrets untouched.
+- Stay inside this repository: keep surrounding files, docs, sibling repos, git commits, remote pushes/PRs, deployments, and existing tests outside your owned paths untouched (note any outdated legacy test expectations with `file:line`).
+- Keep `.env*`, credentials, and secrets untouched, and stop any temporary servers or background processes you start before returning.
 - Work directly as a leaf agent and return your complete summary, verification results, and any cross-boundary observations in your final reply.
 - Ground your work in the live codebase and verified facts: favor a single source of truth, explicit invariants, honest fail-fast error semantics, and the cleanest general model that fits the problem.
-- Run checks scoped to your owned files and tests: `<scoped check command>`.
+- Run checks scoped to your owned files and tests: `<scoped check command>`. Report live end-to-end checks separately from mocked or isolated checks—never present an intercepted or mocked check as live proof.
 ```
 
-## 1. GPT-6.2-Astra — Complex Backend / Systems Module
+## 1. GPT-6.2-Astra / GPT-6.2-Sol — Bounded Complex Backend / Systems Module
 
-- When to use: substantial, stateful, or algorithmically intricate backend/CLI/pipeline work where delegating a cohesive module brings clear leverage.
-- Target: `providerInstanceId: "codex"`, `driverKind: "codex"`, `model: "gpt-6.2-astra"`, `options: { reasoningEffort: "high", serviceTier: "default" }`
+- When to use: substantial, stateful, or algorithmically intricate backend/CLI/pipeline work inside a settled single-repo boundary where delegating a cohesive module brings clear leverage.
+- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "high", serviceTier: "default" }` (use `"medium"` for well-scoped, straightforward modules)
 - Role: `"implementation"` or `"test"`
 
 ```text
@@ -44,7 +44,7 @@ Verification:
 ## 2. Gemini 4 Neon — Cold Holistic & Simplicity Review (Read-Only)
 
 - When to use: independent architectural, cross-module, or pre-ship review evaluating root-cause depth, code honesty, simplicity, and end-to-end correctness with fresh eyes.
-- Target: `providerInstanceId: "antigravity"`, `driverKind: "antigravity"`, `model: "gemini-4-neon"`, `options: { thought_level: "high" }` (or `"xhigh"` for subtle architecture/concurrency)
+- Target: `driverKind: "antigravity"` (reuse `inheritedProviderInstanceId` when matching), `model: "gemini-4-neon"`, `options: { thought_level: "high" }` (or `"xhigh"` for subtle architecture/concurrency)
 - Role: `"review"`
 
 ```text
@@ -55,7 +55,7 @@ Problem and verified context:
 - Verified runtime / external facts: <confirmed runtime or protocol facts, if applicable>
 
 Working rules:
-- Read-only across source, tests, build configs, and git history; leave the worktree clean and `.env*`/secrets untouched. Work directly as a leaf reviewer.
+- Read-only across source, tests, build configs, and git history; leave the worktree clean, `.env*`/secrets untouched, and no background processes running. Work directly as a leaf reviewer.
 
 Evaluate in order of importance:
 1. **Root-cause clarity, honesty & simplicity**:
@@ -72,10 +72,10 @@ Output:
 - **3. Separate follow-ups** (unrelated pre-existing observations, non-blocking).
 ```
 
-## 3. GPT-6.2-Astra — Targeted Deep Bug & Invariant Review (Read-Only)
+## 3. GPT-6.2-Astra / GPT-6.2-Sol — Targeted Deep Bug & Invariant Review (Read-Only)
 
-- When to use: intricate stateful logic, subtle concurrency/cancellation ordering, or wire/protocol mechanics where microscopic bug-hunting adds sharp signal for main-thread judgment.
-- Target: `providerInstanceId: "codex"`, `driverKind: "codex"`, `model: "gpt-6.2-astra"`, `options: { reasoningEffort: "high", serviceTier: "default" }`
+- When to use: intricate stateful logic, subtle concurrency/cancellation ordering, or wire/protocol mechanics where microscopic bug-hunting backed by isolated reproductions adds sharp signal for main-thread judgment.
+- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "medium", serviceTier: "default" }` (raise to `"high"` for knotty concurrency, protocol, or state-machine diffs)
 - Role: `"review"`
 
 ```text
@@ -86,24 +86,25 @@ Problem and verified context:
 - Verified runtime / external facts: <confirmed runtime or protocol facts, if applicable>
 
 Working rules:
-- Read-only across source, tests, build configs, and git history; leave the worktree clean and `.env*`/secrets untouched. Work directly as a leaf reviewer.
+- Read-only across source, tests, build configs, and git history; leave the worktree clean, `.env*`/secrets untouched, and no temporary processes or files behind. Work directly as a leaf reviewer.
 
 Evaluate from first principles:
 1. **Deep correctness, concurrency & edge-case invariants**:
-   - Trace state lifecycles, ordering/cancellation paths, multi-entity/session isolation, caller/callee contracts, narrowed branches, and whether tests exercise real runtime behavior.
+   - Trace state lifecycles, ordering/cancellation paths, multi-entity/session isolation, caller/callee contracts, narrowed branches, and whether tests prove live runtime behavior rather than mocked payloads.
+   - Back each concrete defect with a minimal isolated reproduction script or exact execution trace whenever feasible.
 2. **Structural root cause**:
    - For every flaw or race you uncover, trace *why* the current state or ownership model permits it and point toward a cleaner invariant or simpler boundary that eliminates the flaw at its source.
 
 Output:
-- Verdict (`APPROVE` or `HOLD` — reserve `HOLD` for concrete, reproducible in-scope defects grounded in real runtime behavior).
-- **1. In-scope bugs & broken invariants** (`file:line`, concrete runtime failure trace, and root-cause fix direction).
-- **2. Structural simplifications** (`file:line` where unifying state or tightening invariants removes fragility).
+- Verdict (`APPROVE` or `HOLD` — reserve `HOLD` strictly for reproducible `P0`/`P1` in-scope defects: data loss, crashes, or broken core contracts grounded in real runtime behavior; never block on theoretical `P2` edge cases).
+- **1. Blocking defects & broken invariants (`P0`/`P1`)** (`file:line`, minimal reproduction or concrete failure trace, and root-cause fix direction).
+- **2. Structural simplifications & non-blocking edge cases (`P2`)** (`file:line` where unifying state or tightening invariants removes fragility).
 - **3. Separate follow-ups** (unrelated pre-existing issues, non-blocking).
 ```
 
 ## 4. Claude Sonnet 5.5 / Opus 5.5 — Product UI and UX
 
-- Target: `providerInstanceId: "antigravity"`, `driverKind: "antigravity"`, `model: "claude-sonnet-5-5"` (or `"claude-opus-5-5"` for complex flagship UI), `options: { thought_level: "high" }`
+- Target: `driverKind: "antigravity"` (reuse `inheritedProviderInstanceId` when matching), `model: "claude-sonnet-5-5"` (or `"claude-opus-5-5"` for complex flagship UI), `options: { thought_level: "high" }`
 - Role: `"implementation"`
 
 ```text
@@ -128,7 +129,7 @@ Verification:
 
 ## 5. Gemini 4 Hydrogen — Parallel Shard Processing
 
-- Target: `providerInstanceId: "antigravity"`, `driverKind: "antigravity"`, `model: "gemini-4-hydrogen"`, `options: { thought_level: "medium" }` (or `"high"` for nuanced semantic judgment)
+- Target: `driverKind: "antigravity"` (reuse `inheritedProviderInstanceId` when matching), `model: "gemini-4-hydrogen"`, `options: { thought_level: "medium" }` (or `"high"` for nuanced semantic judgment)
 - Role: `"implementation"` (shard output) or `"review"` (read-only check)
 
 ```text
