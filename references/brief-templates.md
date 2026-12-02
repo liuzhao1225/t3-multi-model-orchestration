@@ -43,8 +43,8 @@ Verification:
 
 ## 2. Gemini 4 Neon — Cold Holistic & Simplicity Review (Read-Only)
 
-- When to use: independent architectural, cross-module, or pre-ship review evaluating root-cause depth, code honesty, simplicity, and end-to-end correctness with fresh eyes.
-- Target: `driverKind: "antigravity"` (reuse `inheritedProviderInstanceId` when matching), `model: "gemini-4-neon"`, `options: { thought_level: "high" }` (or `"xhigh"` for subtle architecture/concurrency)
+- When to use: independent architectural, cross-module, or pre-ship review evaluating root-cause depth, simplicity, and end-to-end correctness from an outside perspective.
+- Target: `driverKind: "antigravity"` (reuse `inheritedProviderInstanceId` when matching), `model: "gemini-4-neon"`, `options: { thought_level: "high" }` (or `"xhigh"` for complex architecture/concurrency)
 - Role: `"review"`
 
 ```text
@@ -58,24 +58,24 @@ Working rules:
 - Read-only across source, tests, build configs, and git history; leave the worktree clean, `.env*`/secrets untouched, and no background processes running. Work directly as a leaf reviewer.
 
 Evaluate in order of importance:
-1. **Root-cause clarity, honesty & simplicity**:
+1. **Root-cause clarity & simplicity**:
    - Does this change solve the general problem at its true root boundary, unify state ownership cleanly, and leave the codebase simpler and clearer?
-   - Do tests genuinely exercise real behavior and contracts?
-   - Point out any misplaced boundary, shortcut, or extraneous complexity (`file:line`) that can be simplified, collapsed, or removed.
+   - Do tests exercise real behavior and contracts?
+   - Point out any misplaced boundary, shortcut, or unnecessary complexity (`file:line`) that can be simplified, merged, or removed.
 2. **End-to-end correctness & invariants**:
    - Are state transitions, concurrency/cancellation lifecycles, entity/session isolation, error propagation, and caller contracts sound under real runtime conditions?
 
 Output:
 - Verdict (`APPROVE` or `HOLD` — reserve `HOLD` for genuine in-scope issues grounded in real runtime behavior).
-- **1. Architecture, honesty & simplicity findings** (`file:line` and concrete simplification or boundary direction).
+- **1. Architecture & simplicity findings** (`file:line` and concrete simplification or boundary direction).
 - **2. In-scope correctness & regression findings** (`file:line`, real runtime trigger, and impact).
 - **3. Separate follow-ups** (unrelated pre-existing observations, non-blocking).
 ```
 
 ## 3. GPT-6.2-Astra / GPT-6.2-Sol — Targeted Deep Bug & Invariant Review (Read-Only)
 
-- When to use: intricate stateful logic, subtle concurrency/cancellation ordering, or wire/protocol mechanics where microscopic bug-hunting backed by isolated reproductions adds sharp signal for main-thread judgment.
-- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "medium", serviceTier: "default" }` (raise to `"high"` for knotty concurrency, protocol, or state-machine diffs)
+- When to use: complex stateful logic, subtle concurrency/cancellation ordering, or wire/protocol mechanics where detailed bug review backed by isolated reproductions adds clear signal for main-thread decisions.
+- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "medium", serviceTier: "default" }` (raise to `"high"` for complex concurrency, protocol, or state-machine diffs)
 - Role: `"review"`
 
 ```text
