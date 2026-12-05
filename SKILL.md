@@ -1,5 +1,6 @@
 ---
 name: multi-model-orchestration
+version: 0.3.0
 description: >-
   Coordinate a flagship Gemini main thread (Gemini 4 Neon or Carbon),
   GPT-6.2-Astra / GPT-6.2-Sol (Codex, default service tier, selected by the main
@@ -17,6 +18,10 @@ description: >-
 # Multi-Model Orchestration
 
 Run a direct flagship Gemini model (`gemini-4-neon` or `gemini-4-carbon`) on the main thread as **Tech Lead, Router, and Primary Maintainer**—keeping analysis, routing, and direct editing in one main-thread model rather than wrapping the main thread in `Orchestrator (*)` delegation modes. Keep every delegated task a single leaf step (main thread -> worker).
+
+## Update Check
+
+When activating this skill, run `python3 <skill_dir>/scripts/check_update.py` once (24h local cache, 3s timeout, read-only, never blocks; set `MULTI_MODEL_ORCHESTRATION_NO_UPDATE_CHECK=1` to disable). Proceed silently on `UP_TO_DATE`, `CHECK_SKIPPED`, or `CHECK_DISABLED`. Only when it prints `UPDATE_AVAILABLE`, briefly inform the user of the current/latest versions and ask whether to update—never run `--apply` or modify skill files without explicit user confirmation. Once confirmed, run `python3 <skill_dir>/scripts/check_update.py --apply` (or the reported `update_cmd`) and re-read `SKILL.md`.
 
 ## First Principles (The Right Way)
 

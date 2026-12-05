@@ -38,7 +38,9 @@ flowchart TD
 
 ```text
 .
-├── SKILL.md                        # Core orchestration principles, routing table, and T3 Code mechanics
+├── SKILL.md                        # Core orchestration principles, routing table, version, and T3 Code mechanics
+├── scripts/
+│   └── check_update.py             # Read-only throttled update checker & opt-in updater (zero dependencies)
 ├── references/
 │   └── brief-templates.md          # Role-specific delegation & review brief templates
 ├── README.md
@@ -64,6 +66,15 @@ git clone https://github.com/liuzhao1225/t3-multi-model-orchestration.git \
 
 Then run T3 Code with a direct flagship Gemini model (`Gemini 4 Neon` or `Gemini 4 Carbon`) on the main thread and invoke `$multi-model-orchestration` (or ask the agent to coordinate multi-model engineering, deep refactoring, parallel frontend/backend builds, or independent audits).
 
+## Automatic Update Check
+
+When activated, the skill runs `scripts/check_update.py` (read-only, cached for 24 hours, 3-second timeout, zero external dependencies):
+
+- Automatically detects how the skill was installed (`git clone`, `npx skills`, LimHub, or standalone folder) and checks the matching upstream source.
+- Never modifies files silently—when a newer version is found, the agent informs you and updates only after you confirm (`python3 scripts/check_update.py --apply`).
+- Force an immediate check: `python3 scripts/check_update.py --force`
+- Disable update checks: export `MULTI_MODEL_ORCHESTRATION_NO_UPDATE_CHECK=1`
+
 ---
 
 ## 中文简介
@@ -76,7 +87,7 @@ Then run T3 Code with a direct flagship Gemini model (`Gemini 4 Neon` or `Gemini
 - **冷启动 `gemini-4-neon`（Antigravity）**：从外部独立视角审查根因解决程度、设计简洁性、系统复杂度与端到端正确性；
 - **`gemini-4-hydrogen`（Antigravity）**：配合确定性校验器执行大规模独立分片任务。
 
-详细编排原则见 [`SKILL.md`](./SKILL.md)，各角色派工与审阅模板见 [`references/brief-templates.md`](./references/brief-templates.md)。
+详细编排原则见 [`SKILL.md`](./SKILL.md)，各角色派工与审阅模板见 [`references/brief-templates.md`](./references/brief-templates.md)。Skill 激活时会通过 [`scripts/check_update.py`](./scripts/check_update.py) 自动执行轻量版本检测（24 小时本地缓存、3 秒超时、只读不静默覆盖），检测到新版本时提示用户确认后再更新；设置 `MULTI_MODEL_ORCHESTRATION_NO_UPDATE_CHECK=1` 可关闭检测。
 
 ## License
 
