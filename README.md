@@ -61,10 +61,10 @@ Clone into your Antigravity / Gemini skills directory (or symlink from your work
 
 ```bash
 git clone https://github.com/liuzhao1225/t3-multi-model-orchestration.git \
-  ~/.gemini/config/skills/multi-model-orchestration
+  ~/.gemini/config/skills/t3-multi-model-orchestration
 ```
 
-Then run T3 Code with a direct flagship Gemini model (`Gemini 4 Neon` or `Gemini 4 Carbon`) on the main thread and invoke `$multi-model-orchestration` (or ask the agent to coordinate multi-model engineering, deep refactoring, parallel frontend/backend builds, or independent audits).
+Then run T3 Code with a direct flagship Gemini model (`Gemini 4 Neon` or `Gemini 4 Carbon`) on the main thread and invoke `$t3-multi-model-orchestration` (or ask the agent to coordinate multi-model engineering, deep refactoring, parallel frontend/backend builds, or independent audits).
 
 ## Automatic Update Check
 

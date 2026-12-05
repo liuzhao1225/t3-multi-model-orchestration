@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight, throttled update checker and opt-in updater for multi-model-orchestration.
+"""Lightweight, throttled update checker and opt-in updater for t3-multi-model-orchestration.
 
 Supports installations from:
   - LimHub (detected dynamically via `.lim-install.json` in the skill directory)
@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-SKILL_NAME = "multi-model-orchestration"
+SKILL_NAME = "t3-multi-model-orchestration"
 GITHUB_REPO = "liuzhao1225/t3-multi-model-orchestration"
 GITHUB_BRANCH = "main"
 GITHUB_RAW_SKILL_URL = (
@@ -117,7 +117,7 @@ def is_skills_cli_managed(skill_dir: Path) -> bool:
             continue
         skills = data.get("skills") if isinstance(data, dict) else None
         if isinstance(skills, dict) and (
-            SKILL_NAME in skills or "t3-multi-model-orchestration" in skills
+            SKILL_NAME in skills or "multi-model-orchestration" in skills
         ):
             return True
     return False

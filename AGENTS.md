@@ -1,9 +1,10 @@
 # Maintainer Contract (`t3-multi-model-orchestration`)
 
-This file governs repository maintenance and releases for the `multi-model-orchestration` skill. It is committed to Git so any maintainer or agent working in this repository on any machine follows the same contract.
+This file governs repository maintenance and releases for the `t3-multi-model-orchestration` skill. It is committed to Git so any maintainer or agent working in this repository on any machine follows the same contract.
 
-## 1. Version Single Source of Truth
+## 1. Version & Identity Single Source of Truth
 
+- `SKILL.md` frontmatter `name` (`t3-multi-model-orchestration`) must match the LimHub `--skill` slug (`t3-multi-model-orchestration`); LimHub rejects publishes when they differ.
 - `SKILL.md` frontmatter `version` (SemVer `x.y.z`) is the **only** version field in this repository.
 - Keep `version:` near the top of `SKILL.md` (within the first 2,048 bytes), because `scripts/check_update.py` fetches remote versions via `raw.githubusercontent.com` with `Range: bytes=0-2047`.
 - Any released change to `SKILL.md`, `references/`, or `scripts/` **must** increment `version` in `SKILL.md` before publishing.
@@ -43,7 +44,7 @@ TMP=$(mktemp -d)
 cp SKILL.md README.md "$TMP/"
 cp -R references scripts "$TMP/"
 find "$TMP" -name '__pycache__' -exec rm -rf {} + -o -name '.DS_Store' -delete
-lim publish --file "$TMP" --skill multi-model-orchestration --version <version> --changelog "<concise release summary>" --wait
+lim publish --file "$TMP" --skill t3-multi-model-orchestration --version <version> --changelog "<concise release summary>" --wait
 rm -rf "$TMP"
 ```
 
