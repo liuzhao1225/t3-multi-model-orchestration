@@ -1,6 +1,6 @@
 ---
 name: multi-model-orchestration
-version: 0.3.1
+version: 0.3.1 # Release version single source of truth; follow repo AGENTS.md before publishing
 description: >-
   Coordinate a flagship Gemini main thread (Gemini 4 Neon or Carbon),
   GPT-6.2-Astra / GPT-6.2-Sol (Codex, default service tier, selected by the main
