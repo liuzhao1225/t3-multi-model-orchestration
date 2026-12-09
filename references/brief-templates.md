@@ -2,6 +2,12 @@
 
 Use these templates when delegating via `delegate_task`. Pass a clear `title` reflecting the slice and lens (for example `Backend [GPT]: Session Store`, `UI [Claude]: Analytics View`, `Review [Neon]: Holistic & Simplicity`, or `Review [GPT]: Concurrency & Protocol`). Resolve `providerInstanceId`, live model IDs, and options from `orchestrator_capabilities` (reusing `inheritedProviderInstanceId` when targeting the main thread's `driverKind`).
 
+## Contract-Level Briefing Standard
+
+- **Direct-edit threshold**: When root-cause investigation already pinpoints the exact lines, expressions, or mechanical edits required, apply them directly on the main thread and reserve delegation for independent review or genuinely open module work.
+- **Freeze boundaries, leave internals open**: Specify owned paths, the core problem, verified runtime/external facts, cross-boundary contracts (public APIs, shared wire/storage schemas, domain/brand invariants), and verification commands. Leave internal helper signatures, private constants, local data structures, queries, control flow, and pixel/column layout choices to the worker.
+- **Unanchored reviews**: State only the user problem, scope boundary, and verified runtime facts in review briefs; omit main-thread changelogs and design justifications.
+
 ## Common Scope Header (Write & Shard Tasks)
 
 ```text
@@ -28,7 +34,7 @@ Implement `<module / capability / root-cause fix>` in `<repo_root>`.
 Context, verified reality, and contracts:
 - Core problem & owning boundary: <what needs solving at the root and why this boundary owns it>
 - Verified runtime & external facts: <confirmed behavior of callers, protocols, or external binaries>
-- External contracts & invariants: <public interfaces, wire/storage schemas, lifecycle/isolation invariants>
+- External contracts & invariants: <public interfaces, shared wire/storage schemas, lifecycle/isolation invariants — freeze cross-boundary contracts only; leave internal helpers, private constants, and control flow to the worker>
 - Error semantics: <which external faults require explicit recovery vs. internal invariant violations that fail fast>
 - Adjacent boundaries out of scope: <neighboring areas to leave as-is and note separately if relevant>
 
@@ -51,7 +57,7 @@ Verification:
 Review `<repo_root>` (`git diff` against `<base_ref>`) from first principles as an independent read-only maintainer.
 
 Problem and verified context:
-- Goal & scope: <concise neutral statement of the user problem and scope boundary, leaving the chosen design open to evaluation>
+- Goal & scope: <concise neutral statement of the user problem and scope boundary; omit changelogs and design rationales so the chosen design is evaluated independently>
 - Verified runtime / external facts: <confirmed runtime or protocol facts, if applicable>
 
 Working rules:
@@ -82,7 +88,7 @@ Output:
 Perform an independent read-only bug and invariant review of `<repo_root>` (`git diff` against `<base_ref>`).
 
 Problem and verified context:
-- Goal & scope: <concise neutral statement of the user problem and scope boundary, leaving the chosen design open to evaluation>
+- Goal & scope: <concise neutral statement of the user problem and scope boundary; omit changelogs and design rationales so the chosen design is evaluated independently>
 - Verified runtime / external facts: <confirmed runtime or protocol facts, if applicable>
 
 Working rules:
@@ -113,8 +119,8 @@ Design and build/refine the UI in `<frontend_root>` atop the agreed data/API con
 <Common Scope Header>
 
 Product context & user flows:
-- Audience & domain: <concise context>
-- Core journeys & states: <key workflows, plus loading, empty, error, and responsive states>
+- Audience & domain: <concise context, target viewport/environment, and mandatory domain/brand tokens>
+- Core journeys & states: <user goals and required interactive states (loading, empty, error, responsive) — state user outcomes and domain constraints while leaving layout proportions, pixel sizing, and CSS structure to the worker>
 - User feedback (when polishing, verbatim): "<exact words>"
 
 Data & API contract (backend stays read-only):

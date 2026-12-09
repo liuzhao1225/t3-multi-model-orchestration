@@ -1,6 +1,6 @@
 ---
 name: t3-multi-model-orchestration
-version: 0.3.2 # Release version single source of truth; follow repo AGENTS.md before publishing
+version: 0.3.3 # Release version single source of truth; follow repo AGENTS.md before publishing
 description: >-
   Coordinate a flagship Gemini main thread (Gemini 4 Neon or Carbon),
   GPT-6.2-Astra / GPT-6.2-Sol (Codex, default service tier, selected by the main
@@ -68,12 +68,12 @@ flowchart TD
 
 1. **Investigate and verify facts**:
    - Trace real data/control flow, state lifecycles, callers, and external/runtime behavior end to end until verified facts are clearly separated from assumptions.
-   - Identify the simplest domain and state model that resolves the root problem directly.
+   - Identify the simplest domain model and ownership boundaries that resolve the root problem directly. Once a slice is earmarked for delegation, stop specifying at its external contract boundary.
 
-2. **Route by practical fit and brief clearly**:
-   - Execute clear, targeted, or tightly coupled changes—including urgent incident fixes, cross-system scope convergence, release/rollout trade-offs, and simple proxy/glue fixes—directly on the main thread where full context and delivery pacing live.
-   - Delegate when a clearly bounded single-repo module benefits from dedicated backend implementation (`gpt-6.2-astra` / `gpt-6.2-sol`), UI/UX implementation (`claude-sonnet-5-5` / `claude-opus-5-5`), true parallel slices, or shard throughput (`gemini-4-hydrogen`).
-   - Give each worker a clear `title`, owned file paths, the core problem, verified runtime facts, external contracts, and room to build the cleanest design inside that boundary—asking them to report if any premise causes unnecessary complexity. Workers stay inside the current workspace (leaving sibling repos, remote pushes/PRs, deployments, and persistent background processes to the main thread) and keep existing tests outside their allowlist read-only so outdated assertions surface explicitly (`file:line`).
+2. **Route by practical fit and brief at the contract boundary**:
+   - Execute clear, targeted, or already-pinpointed changes—including urgent incident fixes, line-level refactors whose exact edits are already known from investigation, cross-system scope convergence, release/rollout trade-offs, and simple proxy/glue fixes—directly on the main thread where full context and delivery pacing live. Whenever briefing a worker would mean spelling out known code edits line by line, edit the files directly on the main thread.
+   - Delegate when a clearly bounded single-repo module carries genuine internal engineering scope for dedicated backend implementation (`gpt-6.2-astra` / `gpt-6.2-sol`), UI/UX design and implementation (`claude-sonnet-5-5` / `claude-opus-5-5`), true parallel slices, or shard throughput (`gemini-4-hydrogen`).
+   - Keep briefs focused on the contract boundary: state a clear `title`, owned file paths, the core problem, verified runtime/external facts, cross-boundary contracts and invariants (such as shared wire/storage schemas between parallel workers), and the verification command. Leave internal module decomposition, private helper signatures, local data structures and constants, query/control-flow details, and UI layout proportions or pixel styling to the specialist worker, asking them to report if any stated premise causes unnecessary complexity. Workers stay inside the current workspace (leaving sibling repos, remote pushes/PRs, deployments, and persistent background processes to the main thread) and keep existing tests outside their allowlist read-only so outdated assertions surface explicitly (`file:line`).
 
 3. **Review diffs directly and verify end to end**:
    - Inspect `git diff` and `git status -s` directly on the main thread: ensure the code solves the general problem directly, keeps one clear source of truth, fails fast on broken internal invariants, and removes unnecessary code or concepts. Simplify or refine directly on the main thread whenever a direct edit makes the result cleaner.
@@ -83,7 +83,7 @@ flowchart TD
    - Choose review lenses based on risk:
      - **Cold `gemini-4-neon` review**: checks whether the design solves the root cause directly, unifies state with minimal complexity, and maintains end-to-end correctness.
      - **Targeted `gpt-6.2-astra` / `gpt-6.2-sol` review**: checks subtle logic, concurrency, lifecycle, and protocol bugs backed by minimal isolated reproductions, separating blocking real defects (`P0`/`P1`) from non-blocking theoretical edge cases (`P2`).
-     - Frame review briefs neutrally around the user problem, scope, and verified runtime facts so reviewers evaluate the chosen design independently.
+     - Frame review briefs neutrally around the user problem, scope, and verified runtime facts, omitting main-thread changelogs and design justifications so reviewers evaluate the diff independently.
    - Evaluate every finding independently on the main thread against **root-cause clarity, runtime truth, and scope boundaries**: adopt valid findings (including deeper root-cause redesigns), fix real bugs by strengthening or simplifying invariants, dismiss claims unsupported by real runtime behavior, and log unrelated pre-existing issues as separate follow-ups.
 
 ## Workspace & Tool Mechanics
