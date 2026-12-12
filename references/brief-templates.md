@@ -7,6 +7,7 @@ Use these templates when delegating via `delegate_task`. Pass a clear `title` re
 - **Direct-edit threshold**: When root-cause investigation already pinpoints the exact lines, expressions, or mechanical edits required, apply them directly on the main thread and reserve delegation for independent review or genuinely open module work.
 - **Freeze boundaries, leave internals open**: Specify owned paths, the core problem, verified runtime/external facts, cross-boundary contracts (public APIs, shared wire/storage schemas, domain/brand invariants), and verification commands. Leave internal helper signatures, private constants, local data structures, queries, control flow, and pixel/column layout choices to the worker.
 - **Unanchored reviews**: State only the user problem, scope boundary, and verified runtime facts in review briefs; omit main-thread changelogs and design justifications.
+- **Empirical follow-through & zero CYA prose (especially for `gpt-6.3-astra`)**: Authorize read-only reviewers and auditors to run fast in-memory or `/tmp` probes (cleaned up before exit) so any cheap metric, correlation, synthetic control, or counterexample is computed all the way to a concrete result. Require direct declarative conclusions without compliance affidavits ("I modified no files / ran no training") or per-paragraph hedging tails ("this count alone does not prove...").
 
 ## Common Scope Header (Write & Shard Tasks)
 
@@ -15,7 +16,7 @@ Scope and working principles:
 - Owned paths (modify only these): <exact paths>
 - Stay inside this repository: keep surrounding files, docs, sibling repos, git commits, remote pushes/PRs, deployments, and existing tests outside your owned paths untouched (note any outdated legacy test expectations with `file:line`).
 - Keep `.env*`, credentials, and secrets untouched, and stop any temporary servers or background processes you start before returning.
-- Work directly as a leaf agent and return your complete summary, verification results, and any cross-boundary observations in your final reply.
+- Work directly as a leaf agent and return a direct, high-signal summary of changes, verification results, and cross-boundary observations without compliance boilerplate.
 - Ground your work in the live codebase and verified facts: favor a single source of truth, explicit invariants, honest fail-fast error semantics, and the cleanest general model that fits the problem.
 - Run checks scoped to your owned files and tests: `<scoped check command>`. Report live end-to-end checks separately from mocked or isolated checks—never present an intercepted or mocked check as live proof.
 ```
@@ -92,7 +93,8 @@ Problem and verified context:
 - Verified runtime / external facts: <confirmed runtime or protocol facts, if applicable>
 
 Working rules:
-- Read-only across source, tests, build configs, and git history; leave the worktree clean, `.env*`/secrets untouched, and no temporary processes or files behind. Work directly as a leaf reviewer.
+- Keep the repository worktree clean and `.env*`/secrets untouched. Fast in-memory or `/tmp` probes and temporary builds are explicitly permitted (clean up `/tmp` artifacts and processes before returning): whenever a slice metric, correlation, synthetic noise control, or minimal reproduction can be computed in seconds, run it all the way to the concrete result.
+- Work directly as a leaf reviewer and write direct declarative conclusions: omit compliance affidavits ("I modified no files / ran no training / touched no vault") and repetitive hedging tails ("this count alone does not establish..."); where a metric remains genuinely confounded, state the exact confounder and smallest falsification check once.
 
 Evaluate from first principles:
 1. **Deep correctness, concurrency & edge-case invariants**:

@@ -1,6 +1,6 @@
 ---
 name: t3-multi-model-orchestration
-version: 0.4.0 # Release version single source of truth; follow repo AGENTS.md before publishing
+version: 0.4.1 # Release version single source of truth; follow repo AGENTS.md before publishing
 description: >-
   Coordinate a flagship Gemini main thread (Gemini 4 Neon or Carbon),
   GPT-6.3-Astra (Codex, default service tier, with GPT-6.2-Sol as lighter
@@ -72,7 +72,7 @@ flowchart TD
 
 2. **Route by practical fit and brief at the contract boundary**:
    - Execute clear, targeted, or already-pinpointed changes—including urgent incident fixes, line-level refactors whose exact edits are already known from investigation, cross-system scope convergence, release/rollout trade-offs, and simple proxy/glue fixes—directly on the main thread where full context and delivery pacing live. Whenever briefing a worker would mean spelling out known code edits line by line, edit the files directly on the main thread.
-   - Delegate when a clearly bounded single-repo module carries genuine internal engineering scope for dedicated backend implementation (`gpt-6.3-astra` / `gpt-6.2-sol`), UI/UX design and implementation (`claude-sonnet-5-5` / `claude-opus-5-5`), true parallel slices, or shard throughput (`gemini-4-hydrogen`).
+   - Delegate with `role: "implementation"` when a clearly bounded single-repo module carries genuine internal engineering scope—routing substantive backend/systems/algorithm modules to `gpt-6.3-astra` (or `gpt-6.2-sol`), UI/UX design and implementation to `claude-sonnet-5-5` / `claude-opus-5-5`, and high-throughput shards to `gemini-4-hydrogen`—so specialist workers carry real build work alongside independent audits.
    - Keep briefs focused on the contract boundary: state a clear `title`, owned file paths, the core problem, verified runtime/external facts, cross-boundary contracts and invariants (such as shared wire/storage schemas between parallel workers), and the verification command. Leave internal module decomposition, private helper signatures, local data structures and constants, query/control-flow details, and UI layout proportions or pixel styling to the specialist worker, asking them to report if any stated premise causes unnecessary complexity. Workers stay inside the current workspace (leaving sibling repos, remote pushes/PRs, deployments, and persistent background processes to the main thread) and keep existing tests outside their allowlist read-only so outdated assertions surface explicitly (`file:line`).
 
 3. **Review diffs directly and verify end to end**:
@@ -82,7 +82,7 @@ flowchart TD
 4. **Run independent reviews and decide from first principles**:
    - Choose review lenses based on risk:
      - **Cold `gemini-4-neon` review**: checks whether the design solves the root cause directly, unifies state with minimal complexity, and maintains end-to-end correctness.
-     - **Targeted `gpt-6.3-astra` review** (or `gpt-6.2-sol` for lighter diffs): checks subtle logic, concurrency, lifecycle, and protocol bugs backed by minimal isolated reproductions, separating blocking real defects (`P0`/`P1`) from non-blocking theoretical edge cases (`P2`).
+     - **Targeted `gpt-6.3-astra` review** (or `gpt-6.2-sol` for lighter diffs): checks subtle logic, concurrency, lifecycle, mathematical/algorithmic, and protocol bugs backed by minimal isolated reproductions, separating blocking real defects (`P0`/`P1`) from non-blocking theoretical edge cases (`P2`). Authorize fast in-memory or `/tmp` probes (cleaned up before exit) so cheap empirical checks run all the way to concrete numbers or counterexamples, and require direct conclusions free of compliance affidavits and repetitive hedging disclaimers.
      - Frame review briefs neutrally around the user problem, scope, and verified runtime facts, omitting main-thread changelogs and design justifications so reviewers evaluate the diff independently.
    - Evaluate every finding independently on the main thread against **root-cause clarity, runtime truth, and scope boundaries**: adopt valid findings (including deeper root-cause redesigns), fix real bugs by strengthening or simplifying invariants, dismiss claims unsupported by real runtime behavior, and log unrelated pre-existing issues as separate follow-ups.
 
