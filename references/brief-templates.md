@@ -20,10 +20,10 @@ Scope and working principles:
 - Run checks scoped to your owned files and tests: `<scoped check command>`. Report live end-to-end checks separately from mocked or isolated checks—never present an intercepted or mocked check as live proof.
 ```
 
-## 1. GPT-6.2-Astra / GPT-6.2-Sol — Bounded Complex Backend / Systems Module
+## 1. GPT-6.3-Astra — Bounded Complex Backend / Systems Module
 
 - When to use: substantial, stateful, or algorithmically intricate backend/CLI/pipeline work inside a settled single-repo boundary where delegating a cohesive module brings clear leverage.
-- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "high", serviceTier: "default" }` (use `"medium"` for well-scoped, straightforward modules)
+- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.3-astra"` (or `"gpt-6.2-sol"` for lighter well-scoped modules), `options: { reasoningEffort: "high", serviceTier: "default" }` (use `"medium"` for straightforward modules, `"xhigh"` only for unusually deep algorithmic/concurrency modules)
 - Role: `"implementation"` or `"test"`
 
 ```text
@@ -78,10 +78,10 @@ Output:
 - **3. Separate follow-ups** (unrelated pre-existing observations, non-blocking).
 ```
 
-## 3. GPT-6.2-Astra / GPT-6.2-Sol — Targeted Deep Bug & Invariant Review (Read-Only)
+## 3. GPT-6.3-Astra — Targeted Deep Bug & Invariant Review (Read-Only)
 
 - When to use: complex stateful logic, subtle concurrency/cancellation ordering, or wire/protocol mechanics where detailed bug review backed by isolated reproductions adds clear signal for main-thread decisions.
-- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.2-astra"` or `"gpt-6.2-sol"` (selected by the main thread), `options: { reasoningEffort: "medium", serviceTier: "default" }` (raise to `"high"` for complex concurrency, protocol, or state-machine diffs)
+- Target: `driverKind: "codex"` (`providerInstanceId` from `orchestrator_capabilities`), `model: "gpt-6.3-astra"` (or `"gpt-6.2-sol"`), `options: { reasoningEffort: "medium", serviceTier: "default" }` (raise to `"high"` for complex concurrency, protocol, or state-machine diffs)
 - Role: `"review"`
 
 ```text
